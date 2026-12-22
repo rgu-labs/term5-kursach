@@ -1,0 +1,94 @@
+% Preamble for kursach (xelatex)
+% Formatting taken from term4-kursach/kursach/kursach.tex
+
+\documentclass[14pt]{extarticle}
+
+% --- packages ---
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{geometry}
+\geometry{left=20mm, right=15mm, top=15mm, bottom=15mm}
+
+% --- fonts ---
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{"Consolas-with-Yahei"}
+\newfontfamily\codefont{"Consolas-with-Yahei"}[Scale=0.88]
+\usepackage{seqsplit}
+\renewcommand{\texttt}[1]{{\codefont \seqsplit{#1}}}
+\newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic]
+\newfontfamily\cyrillicfontsf{Times New Roman}[Script=Cyrillic]
+\newfontfamily\cyrillicfonttt{"Consolas-with-Yahei"}[Script=Cyrillic]
+
+% --- spacing ---
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{titlesec}
+\titleformat{\section}{\fontsize{16}{24}\selectfont\bfseries\raggedright}{}{0em}{}
+\titleformat{\subsection}{\fontsize{16}{24}\selectfont\bfseries\raggedright}{}{0em}{}
+\titleformat{\subsubsection}{\fontsize{16}{24}\selectfont\bfseries\raggedright}{}{0em}{}
+\titlespacing*{\section}{0pt}{24pt}{12pt}
+\titlespacing*{\subsection}{0pt}{18pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+
+% --- captions (Russian names) ---
+\renewcommand{\contentsname}{Содержание}
+\renewcommand{\figurename}{Рисунок}
+\renewcommand{\tablename}{Таблица}
+
+\usepackage[labelsep=period]{caption}
+\DeclareCaptionFont{captionfont}{\fontsize{12}{12}\selectfont}
+\captionsetup{font=captionfont}
+\captionsetup[figure]{name={Рисунок}, labelsep=period, font={captionfont,it}, justification=centering, singlelinecheck=false, skip=6pt}
+\captionsetup[table]{name={Таблица}, labelsep=period, font={captionfont,it}, justification=raggedright, singlelinecheck=false, skip=6pt}
+
+% --- general style ---
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% --- listings (minted) ---
+\usepackage[newfloat]{minted}
+\setminted{fontsize=\fontsize{12}{12}\selectfont, frame=single, tabsize=2, breaklines}
+\SetupFloatingEnvironment{listing}{name={Листинг}}
+
+% --- header / footer ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% --- hyperlinks ---
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=black}
+
+% --- bibliography ---
+\usepackage{biblatex}
+
+% --- document metadata ---
+\author{Фриев Д.С.}
+\date{2026}
+\title{Курсовая работа}
+\hypersetup{
+  pdfauthor={Фриев Д.С.},
+  pdftitle={},
+  pdfkeywords={},
+  pdfsubject={},
+  pdfcreator={},
+  pdflang={English}
+}
