@@ -8,11 +8,6 @@ SRCDIR = tex
 SOURCES = $(SRCDIR)/kursach.tex \
           $(SRCDIR)/preamble.tex \
           $(SRCDIR)/titlepage.tex \
-          $(SRCDIR)/sections/intro.tex \
-          $(SRCDIR)/sections/theory.tex \
-          $(SRCDIR)/sections/practice.tex \
-          $(SRCDIR)/sections/conclusion.tex \
-          $(SRCDIR)/sections/references.tex \
           $(SRCDIR)/sections/appendix.tex
 
 .PHONY: all clean
