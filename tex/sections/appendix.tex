@@ -1,11 +1,45 @@
-% Приложение (empty placeholder)
+% Appendix
 
-\section{Приложение}
+\phantomsection
+\addcontentsline{toc}{section}{Приложение}
+\section*{Приложение}
 
-Исходные тексты настоящей пояснительной записки в \texttt{pdf}, и \texttt{tex} форматах доступны в репозитории:
-
+Исходные тексты настоящей пояснительной записки в форматах \texttt{tex} и
+\texttt{pdf} доступны в репозитории:
+\begin{center}
 \url{https://github.com/rgu-labs/term5-kursach}
+\end{center}
 
-Исходный код приложения:
-
+Исходный код движка BetaChess, скрипты проведения матчей и сохранённые
+результаты экспериментов доступны в репозитории:
+\begin{center}
 \url{https://tangled.org/koftamainee.ru/betachess}
+\end{center}
+
+В таблице~\ref{tab:appendix_points} приведены полные данные по
+всем значениям \texttt{UCI\_Elo}, использованным в сериях STC и LTC: число
+партий, результаты и доля очков.
+
+{\fontsize{11}{13}\selectfont
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{Агрегированные результаты серий STC и LTC по значениям {\ttfamily UCI\_Elo} соперника}
+\label{tab:appendix_points}\\
+\toprule
+Фаза & \texttt{UCI\_Elo} & Партий & Побед & Ничьих & Поражений &
+Доля очков \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\small Продолжение таблицы~\ref{tab:appendix_points}}\\
+\toprule
+Фаза & \texttt{UCI\_Elo} & Партий & Побед & Ничьих & Поражений &
+Доля очков \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r@{}}{\small Продолжение на следующей странице}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\input{tex/generated/elo_points_rows}
+\end{longtable}
+}

@@ -2,6 +2,7 @@
 % Compiled with xelatex
 
 \input{tex/preamble}
+\input{tex/generated/elo_macros}
 
 \begin{document}
 
@@ -9,7 +10,34 @@
 
 \clearpage
 
+% The title page is page 1 (its number is hidden); the contents start on page 2.
+\setcounter{page}{2}
+\begingroup
+\setstretch{1.05}
+\tableofcontents
+\endgroup
+
+\clearpage
+
 % --- Sections from separate files ---
+\input{tex/sections/intro}
+
+\clearpage
+\input{tex/sections/theory}
+
+\clearpage
+\input{tex/sections/implementation}
+
+\clearpage
+\input{tex/sections/experiments}
+
+\clearpage
+\input{tex/sections/conclusion}
+
+\clearpage
+\input{tex/sections/references}
+
+\clearpage
 \input{tex/sections/appendix}
 
 \end{document}

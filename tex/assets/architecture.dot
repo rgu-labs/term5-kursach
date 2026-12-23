@@ -1,0 +1,106 @@
+digraph BetaChessArchitecture {
+    graph [
+        rankdir=TB,
+        fontname="DejaVu Sans",
+        fontsize=11,
+        nodesep=0.55,
+        ranksep=0.55,
+        pad=0.16,
+        splines=polyline,
+        margin=0,
+        bgcolor="white",
+    ];
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#eef4fb",
+        color="#5b7fa8",
+        fontname="DejaVu Sans",
+        fontsize=10,
+        margin="0.12,0.06",
+    ];
+    edge [
+        color="#4a4a4a",
+        fontname="DejaVu Sans",
+        fontsize=8.5,
+        arrowsize=0.7,
+    ];
+
+    subgraph cluster_bench {
+        label="Экспериментальная обвязка";
+        color="#b8b8b8";
+        style="rounded,dashed";
+        fontcolor="#555555";
+        margin=14;
+        { rank=same; stockfish; cutechess; }
+
+        cutechess [
+            label="cutechess-cli\nоркестратор матчей",
+            fillcolor="#fdf3e6",
+            color="#c9975b",
+        ];
+        stockfish [
+            label="Stockfish 19\nUCI_LimitStrength=true\nUCI_Elo, Threads=1, Hash=16 МБ",
+            fillcolor="#fdecea",
+            color="#c26a5a",
+        ];
+        stockfish -> cutechess [
+            dir=both,
+            label="UCI",
+        ];
+    }
+
+    subgraph cluster_engine {
+        label="BetaChess (Rust 1.97, shakmaty 0.30.3)";
+        color="#4f7fb3";
+        margin=16;
+        labelloc=b;
+        { rank=same; limits; position; }
+        { rank=same; eval; tt; }
+        fontcolor="#2f5f8f";
+        style="rounded";
+
+        uci [
+            label="uci\nUCI-цикл, поиск в отдельном потоке,\nостановка по stop/quit",
+            fillcolor="#dcebdc",
+            color="#5e9a5e",
+        ];
+        limits [
+            label="limits\nбюджет времени,\nглубина поиска",
+        ];
+        position [
+            label="position\nпозиция Chess,\nистория ходов",
+        ];
+        search [
+            label="search\nNegamax + Alpha-Beta,\nIterative Deepening, TT,\nPVS, LMR, Null-Move, Quiescence",
+            fillcolor="#fff2c7",
+            color="#c9a227",
+        ];
+        eval [
+            label="eval\nматериал, PST,\nмобильность, пешки,\nкороль, фаза партии",
+        ];
+        tt [
+            shape=cylinder,
+            label="Transposition Table\nдо 256 МБ",
+            fillcolor="#f0e6f6",
+            color="#8e6aa8",
+        ];
+    }
+
+    cutechess -> uci [
+        dir=both,
+        label="UCI\nstdin/stdout",
+    ];
+    uci -> limits;
+    uci -> position;
+    limits -> search;
+    position -> search;
+    search -> eval [
+        dir=both,
+        label="оценка\nпозиции",
+    ];
+    search -> tt [
+        dir=both,
+        label="проба/запись",
+    ];
+}

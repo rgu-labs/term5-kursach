@@ -4,6 +4,7 @@
 
 % --- packages ---
 \usepackage{amsmath}
+\usepackage{array}
 \usepackage{fontspec}
 \usepackage{graphicx}
 \usepackage{longtable}
@@ -16,6 +17,7 @@
 \usepackage{amsfonts}
 \usepackage{geometry}
 \geometry{left=20mm, right=15mm, top=15mm, bottom=15mm}
+\graphicspath{{tex/assets/}}
 
 % --- fonts ---
 \setmainfont{Times New Roman}
@@ -23,7 +25,7 @@
 \setmonofont{"Consolas-with-Yahei"}
 \newfontfamily\codefont{"Consolas-with-Yahei"}[Scale=0.88]
 \usepackage{seqsplit}
-\renewcommand{\texttt}[1]{{\codefont \seqsplit{#1}}}
+\renewcommand{\texttt}[1]{{\codefont #1}}
 \newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic]
 \newfontfamily\cyrillicfontsf{Times New Roman}[Script=Cyrillic]
 \newfontfamily\cyrillicfonttt{"Consolas-with-Yahei"}[Script=Cyrillic]
@@ -32,9 +34,9 @@
 \usepackage{setspace}
 \setstretch{1.15}
 \usepackage{titlesec}
-\titleformat{\section}{\fontsize{16}{24}\selectfont\bfseries\raggedright}{}{0em}{}
-\titleformat{\subsection}{\fontsize{16}{24}\selectfont\bfseries\raggedright}{}{0em}{}
-\titleformat{\subsubsection}{\fontsize{16}{24}\selectfont\bfseries\raggedright}{}{0em}{}
+\titleformat{\section}{\linespread{1}\fontsize{16}{24}\selectfont\bfseries\raggedright}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\linespread{1}\fontsize{16}{24}\selectfont\bfseries\raggedright}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\linespread{1}\fontsize{16}{24}\selectfont\bfseries\raggedright}{\thesubsubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{24pt}{12pt}
 \titlespacing*{\subsection}{0pt}{18pt}{6pt}
 \titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
@@ -45,10 +47,10 @@
 \renewcommand{\tablename}{Таблица}
 
 \usepackage[labelsep=period]{caption}
-\DeclareCaptionFont{captionfont}{\fontsize{12}{12}\selectfont}
+\DeclareCaptionFont{captionfont}{\linespread{1}\fontsize{12}{12}\selectfont}
 \captionsetup{font=captionfont}
-\captionsetup[figure]{name={Рисунок}, labelsep=period, font={captionfont,it}, justification=centering, singlelinecheck=false, skip=6pt}
-\captionsetup[table]{name={Таблица}, labelsep=period, font={captionfont,it}, justification=raggedright, singlelinecheck=false, skip=6pt}
+\captionsetup[figure]{name={Рисунок}, labelsep=period, position=bottom, font={captionfont,it}, justification=centering, singlelinecheck=false, skip=6pt}
+\captionsetup[table]{name={Таблица}, labelsep=period, position=top, font={captionfont,it}, justification=raggedright, singlelinecheck=false, skip=6pt}
 
 % --- general style ---
 \usepackage{float}
@@ -61,10 +63,14 @@
 \setlength{\parindent}{1.25cm}
 \setlength{\parskip}{0pt}
 
+% Keep footnotes at the bottom of the page, separated from short text blocks.
+\usepackage[bottom]{footmisc}
+
 % --- listings (minted) ---
-\usepackage[newfloat]{minted}
-\setminted{fontsize=\fontsize{12}{12}\selectfont, frame=single, tabsize=2, breaklines}
+\usepackage[newfloat,highlightmode=immediate]{minted}
+\setminted{fontsize=\fontsize{12}{12}\selectfont, baselinestretch=1, frame=single, tabsize=2, breaklines, breakanywhere}
 \SetupFloatingEnvironment{listing}{name={Листинг}}
+\captionsetup[listing]{name={Листинг}, labelsep=period, position=top, font={captionfont,it}, justification=raggedright, singlelinecheck=false, skip=6pt}
 
 % --- header / footer ---
 \usepackage{fancyhdr}
@@ -77,17 +83,19 @@
 \hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=black}
 
 % --- bibliography ---
-\usepackage{biblatex}
+% The bibliography is typeset manually with thebibliography
+% (file tex/sections/references.tex), so biblatex is not loaded.
+\renewcommand{\refname}{Список использованных источников}
 
 % --- document metadata ---
 \author{Фриев Д.С.}
 \date{2026}
-\title{Разработка интеллектуального агента для игры в го на основе поиска по дереву Монте-Карло и глубокого обучения с подкреплением}
+\title{Разработка системы искусственного интеллекта для игры в шахматы на основе Minimax и Alpha-Beta Pruning}
 \hypersetup{
   pdfauthor={Фриев Д.С.},
-  pdftitle={},
-  pdfkeywords={},
-  pdfsubject={},
-  pdfcreator={},
-  pdflang={English}
+  pdftitle={Разработка системы искусственного интеллекта для игры в шахматы на основе Minimax и Alpha-Beta Pruning},
+  pdfsubject={Курсовая работа по основам искусственного интеллекта},
+  pdfkeywords={шахматы, минимакс, альфа-бета отсечение, шахматный движок, Rust, UCI, Elo},
+  pdfcreator={XeLaTeX},
+  pdflang={ru-RU}
 }
