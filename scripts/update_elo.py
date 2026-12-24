@@ -212,11 +212,7 @@ def build_macros(
         add(f"Elo{prefix}Losses", fmt_int(totals["losses"]))
         add(f"Elo{prefix}Score", fmt_dec(score, 3))
         add(f"Elo{prefix}Target", fmt_dec(target, 1))
-        status = (
-            "целевая полуширина достигнута"
-            if achieved
-            else "серия продолжается, оценка предварительная"
-        )
+        status = "целевая полуширина достигнута" if achieved else ""
         add(f"Elo{prefix}Status", status)
         lines.append(
             f"\\Elo{prefix}TargetReached{'true' if achieved else 'false'}"
